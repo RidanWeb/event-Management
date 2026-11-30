@@ -53,3 +53,11 @@
     display: flex !important;
   }
 }
+
+
+.login_btn:hover {
+  color: rgb(45, 95, 222) !important;
+  transition: background-size 0.4s ease-in;
+
+
+}

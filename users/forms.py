@@ -1,6 +1,8 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm 
-from django.contrib.auth.models import User  
+from django.contrib.auth.models import User, Group, Permission  
+from django.contrib.auth.forms import AuthenticationForm
+
 
 from events.form import StyledFormMixin
 
@@ -97,4 +99,36 @@ class customRegistrationForm(StyledFormMixin, forms.ModelForm):
         if commit:
             user.save()
         return user  
+
+
+
+
+
+
+class LoginForm(StyledFormMixin, AuthenticationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
         
+        
+        
+        
+        
+class AssignRoleForm(StyledFormMixin, forms.Form):
+    role = forms.ModelChoiceField(
+        queryset=Group.objects.all(),
+        empty_label="Select a role",
+    )
+    
+    
+    
+class CreateGroupForm(StyledFormMixin, forms.ModelForm):
+    permissions = forms.ModelMultipleChoiceField(
+        queryset=Permission.objects.all(),
+        widget=forms.CheckboxSelectMultiple,
+        required=False,
+        label="Assigned Permissions",
+    )
+    
+    class Meta:
+        model = Group
+        fields = ['name', 'permissions']

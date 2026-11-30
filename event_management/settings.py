@@ -176,12 +176,14 @@ MAILERS = {
             "host": "smtp.gmail.com",
             "port": 587,
             "use_tls": config("EMAIL_USE_TLS", default=True, cast=bool),
-            "username": "redankabir.cse@gmail.com",
-            "password": "jzbu psch aimz fcxb",
+            "username": config("EMAIL_HOST_USER"),
+            "password": config("EMAIL_HOST_PASSWORD"),
         },
     },
 }
 
+
+FRONTEND_URL = 'http://127.0.0.1:8000'
 
 
 # jzbu psch aimz fcxb
